@@ -14,7 +14,7 @@ int bestG[MAX];
 int parent[MAX];
 int boards[MAX][9];
 
-// Calculate unique rank of a board
+
 int getRank(int a[])
 {
     int rank = 0, fact = 1;
@@ -35,7 +35,6 @@ int getRank(int a[])
     return rank;
 }
 
-// Manhattan distance
 int heuristic(int a[])
 {
     int h = 0, i, value;
@@ -60,7 +59,6 @@ int heuristic(int a[])
     return h;
 }
 
-// Min heap functions
 Node heap[1000000];
 int heapSize = 0;
 
@@ -104,7 +102,6 @@ Node pop()
     return result;
 }
 
-// Display board
 void display(int a[])
 {
     int i;
@@ -123,7 +120,6 @@ void display(int a[])
     printf("\n");
 }
 
-// Print solution path
 void printPath(int r)
 {
     if(r == -1)
@@ -133,7 +129,6 @@ void printPath(int r)
     display(boards[r]);
 }
 
-// Check solvability
 int isSolvable(int a[])
 {
     int inv = 0, i, j;
@@ -212,7 +207,7 @@ int main()
             return 0;
         }
 
-        // Find blank position
+    
         for(i = 0; i < 9; i++)
             if(current.board[i] == 0)
                 pos = i;
@@ -220,7 +215,6 @@ int main()
         row = pos / 3;
         col = pos % 3;
 
-        // Generate four possible moves
         for(i = 0; i < 4; i++)
         {
             nr = row + dr[i];
@@ -233,7 +227,7 @@ int main()
 
                 int newPos = nr * 3 + nc;
 
-                // Swap blank with adjacent tile
+            
                 next.board[pos] = next.board[newPos];
                 next.board[newPos] = 0;
 

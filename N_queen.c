@@ -5,22 +5,20 @@
 int board[20][20];
 int n, count = 0;
 
-// Check whether queen can be placed
 int isSafe(int row, int col)
 {
     int i, j;
 
-    // Check same column
+
     for(i = 0; i < row; i++)
         if(board[i][col] == 1)
             return 0;
 
-    // Check upper-left diagonal
+
     for(i = row-1, j = col-1; i >= 0 && j >= 0; i--, j--)
         if(board[i][j] == 1)
             return 0;
 
-    // Check upper-right diagonal
     for(i = row-1, j = col+1; i >= 0 && j < n; i--, j++)
         if(board[i][j] == 1)
             return 0;
@@ -28,7 +26,7 @@ int isSafe(int row, int col)
     return 1;
 }
 
-// Display chessboard
+
 void display()
 {
     int i, j;
@@ -49,7 +47,6 @@ void display()
     }
 }
 
-// Solve N Queen
 void solve(int row)
 {
     int col;

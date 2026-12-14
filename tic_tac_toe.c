@@ -34,7 +34,7 @@ int checkWin()
 {
     int i;
 
-    // Check rows and columns
+    
     for(i = 0; i < 3; i++)
     {
         if(board[i][0] == board[i][1] &&
@@ -45,8 +45,7 @@ int checkWin()
            board[1][i] == board[2][i])
             return 1;
     }
-
-    // Check diagonals
+    
     if(board[0][0] == board[1][1] &&
        board[1][1] == board[2][2])
         return 1;
